@@ -1,6 +1,6 @@
 # 🎅 Santa Mousse
 
-A little Christmas magic to keep the naughty links away. Melania would approve. 🎄
+A small Christmas-themed project exploring URL analysis and phishing detection using Python and Flask.
 
 ![Santa Mousse Screenshot](santa.png)
 
