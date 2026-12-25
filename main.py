@@ -3,135 +3,216 @@ import re
 import ipaddress
 from urllib.parse import urlparse
 
-# ==========================================
-#             SANTA MOUSSE
-#       Christmas Cybersecurity Project
-# ==========================================
+# ==============================================
+#                  SANTA MOUSSE
+#          CHRISTMAS SCAM INTELLIGENCE
+# ==============================================
 
-RED_FLAGS = [
-    "login",
-    "verify",
-    "password",
-    "bank",
-    "gift",
-    "free",
-    "prize",
-    "claim",
-    "urgent",
-    "account",
-    "suspended",
-    "payment",
-    "bonus",
-    "delivery"
+SCAM_PATTERNS = {
+    "Christmas Gift Scam": [
+        "gift", "prize", "free", "claim", "giveaway"
+    ],
+    "Fake Delivery Scam": [
+        "delivery", "parcel", "package", "tracking", "shipment"
+    ],
+    "Gift Card Scam": [
+        "giftcard", "gift-card", "voucher", "redeem"
+    ],
+    "Fake Charity Scam": [
+        "charity", "donation", "donate", "fundraiser"
+    ],
+    "Fake Christmas Contest": [
+        "santa", "christmas", "contest", "winner", "reward"
+    ],
+    "Account Theft Attempt": [
+        "login", "password", "verify", "account", "credential"
+    ]
+}
+
+SHORTENERS = [
+    "bit.ly",
+    "tinyurl.com",
+    "t.co",
+    "is.gd",
+    "cutt.ly",
+    "shorturl.at"
 ]
 
 
 def analyze_url(url):
 
     score = 0
-    warnings = []
+    findings = []
+    detected_categories = []
 
-    # 1. Check HTTPS
-    if not url.lower().startswith("https://"):
-        score += 2
-        warnings.append("Website does not use HTTPS.")
+    # Prepare URL
+    url = url.strip()
 
-    # 2. Check URL length
-    if len(url) > 75:
-        score += 1
-        warnings.append("URL is unusually long.")
+    if not re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*://", url):
+        parsed = urlparse("//" + url)
+    else:
+        parsed = urlparse(url)
 
-    # 3. Check suspicious words
-    for word in RED_FLAGS:
-        if word in url.lower():
-            score += 1
-            warnings.append(f"Suspicious keyword detected: {word}")
+    hostname = parsed.hostname or ""
+    url_lower = url.lower()
 
-    # 4. Check for IP address instead of domain
-    try:
-        hostname = urlparse(url).hostname
+    def add_finding(points, message):
+        nonlocal score
+        score += points
+        findings.append((points, message))
 
-        if hostname:
-            try:
-                ipaddress.ip_address(hostname)
-                score += 3
-                warnings.append(
-                    "Website uses an IP address instead of a domain."
-                )
-            except ValueError:
-                pass
-        else:
-            score += 2
-            warnings.append("Invalid or missing hostname.")
+    # 1. Check URL validity
+    if not hostname or "." not in hostname:
+        add_finding(3, "Invalid or suspicious hostname.")
 
-    except Exception:
-        score += 2
-        warnings.append("Could not properly parse the URL.")
+    # 2. Check HTTPS
+    if parsed.scheme.lower() != "https":
+        add_finding(2, "Website does not use HTTPS.")
 
-    # 5. Check for @ symbol
-    if "@" in url:
-        score += 2
-        warnings.append("URL contains an @ symbol.")
+    # 3. Christmas scam intelligence
+    for category, keywords in SCAM_PATTERNS.items():
 
-    # 6. Check for too many subdomains
-    hostname = urlparse(url).hostname
+        matches = [
+            word for word in keywords
+            if word in url_lower
+        ]
 
-    if hostname and hostname.count(".") > 3:
-        score += 2
-        warnings.append("Unusually many subdomains.")
+        # Require multiple related indicators
+        # to avoid flagging every ordinary occurrence.
+        if len(matches) >= 2:
 
-    return score, warnings
+            detected_categories.append(category)
+
+            add_finding(
+                2,
+                f"{category} indicators: {', '.join(matches)}"
+            )
+
+    # 4. Detect urgent language
+    urgent_words = ["urgent", "immediately", "expire", "limited"]
+    action_words = ["claim", "verify", "login", "pay", "update"]
+
+    if (
+        any(word in url_lower for word in urgent_words)
+        and any(word in url_lower for word in action_words)
+    ):
+        add_finding(2, "Urgency combined with a requested action.")
+
+    # 5. Check for IP address instead of domain
+    if hostname:
+        try:
+            ipaddress.ip_address(hostname)
+            add_finding(3, "Website uses an IP address instead of a domain.")
+        except ValueError:
+            pass
+
+    # 6. Detect URL shorteners
+    if hostname.lower() in SHORTENERS:
+        add_finding(2, "URL uses a shortened link that hides its destination.")
+
+    # 7. Detect suspicious domain structure
+    if hostname.count(".") > 3:
+        add_finding(2, "Unusually many subdomains.")
+
+    # 8. Detect encoded internationalized domain names
+    if "xn--" in hostname.lower():
+        add_finding(2, "Domain contains encoded international characters.")
+
+    # 9. Detect misleading @ symbol
+    if "@" in parsed.netloc:
+        add_finding(3, "URL contains user information before the hostname.")
+
+    # 10. Check URL length
+    if len(url) > 100:
+        add_finding(1, "URL is unusually long.")
+
+    return score, findings, detected_categories
 
 
 def display_result(url):
 
-    score, warnings = analyze_url(url)
+    score, findings, categories = analyze_url(url)
 
-    print("\n" + "=" * 45)
-    print("          SANTA MOUSSE SECURITY REPORT")
-    print("=" * 45)
+    print("\n" + "=" * 55)
+    print("             SANTA MOUSSE")
+    print("          SCAM INVESTIGATION")
+    print("=" * 55)
 
-    print(f"\nScanned URL: {url}")
-    print(f"Risk score: {score}")
+    print(f"\nTARGET: {url}")
 
-    if score >= 5:
-        print("\n[HIGH RISK] Suspicious URL!")
-    elif score >= 2:
-        print("\n[MEDIUM RISK] Be careful!")
+    # Risk classification
+    if score >= 7:
+        risk = "HIGH"
+    elif score >= 3:
+        risk = "MEDIUM"
     else:
-        print("\n[LOW RISK] No obvious warning signs.")
+        risk = "LOW"
 
-    if warnings:
-        print("\nSecurity warnings:")
+    print(f"\nRISK SCORE: {score}")
+    print(f"RISK LEVEL: {risk}")
 
-        for warning in warnings:
-            print(f"  [!] {warning}")
+    # Threat categories
+    print("\nTHREAT INTELLIGENCE:")
+
+    if categories:
+        for category in categories:
+            print(f"  [!] {category}")
+    else:
+        print("  No specific Christmas scam pattern identified.")
+
+    # Investigation findings
+    print("\nINVESTIGATION FINDINGS:")
+
+    if findings:
+        for points, message in findings:
+            print(f"  [+{points}] {message}")
+    else:
+        print("  No obvious suspicious indicators detected.")
+
+    # Security advice
+    print("\nSECURITY RECOMMENDATION:")
+
+    if risk == "HIGH":
+        print("  Do not enter personal or financial information.")
+        print("  Avoid interacting with this link.")
+        print("  Verify the offer through an official website.")
+
+    elif risk == "MEDIUM":
+        print("  Be cautious before opening this link.")
+        print("  Verify the sender and the destination domain.")
 
     else:
-        print("\nNo suspicious indicators detected.")
+        print("  No major warning signs were detected.")
+        print("  Still verify the website before trusting it.")
 
-    print("\nRemember: A low score does NOT guarantee safety.")
-    print("=" * 45)
+    print("\n" + "-" * 55)
+    print("VERDICT: This is a heuristic assessment, not proof.")
+    print("A low score does NOT guarantee that a URL is safe.")
+    print("=" * 55)
 
 
 def main():
 
     print("""
-    =====================================
-              SANTA MOUSSE
-       CHRISTMAS CYBERSECURITY EDITION
-    =====================================
+    =================================================
+                    SANTA MOUSSE
+             CHRISTMAS SCAM INTELLIGENCE
+    =================================================
 
-       Protect your Christmas online!
-       Don't let hackers steal your gifts.
+       Your Christmas Cybersecurity Guardian!
+
+       Detect suspicious Christmas offers,
+       fake deliveries and online scams.
+
+    =================================================
     """)
 
     while True:
 
-        url = input("\nEnter a URL to scan (or 'exit'): ").strip()
+        url = input("\nEnter a URL to investigate (or 'exit'): ").strip()
 
         if url.lower() == "exit":
-            print("\nSanta Mousse Security System shutting down...")
+            print("\nSanta Mousse investigation complete.")
             print("Merry Christmas! Stay Cyber Safe!")
             break
 
