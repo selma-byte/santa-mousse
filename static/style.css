@@ -1,16 +1,19 @@
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap');
-
 :root {
     --green: #244c3b;
     --dark-green: #18392c;
     --red: #bd4b50;
     --cream: #fffaf0;
-    --paper: #ffffff;
-    --gold: #e6b85c;
     --text: #34483d;
     --muted: #89958b;
     --border: #eee8dc;
+
+    /* Grey mocha mousse */
+    --mousse: #A69A91;
+    --mousse-light: #B9ADA3;
+    --mousse-dark: #81766E;
+    --mousse-cream: #E6D9CD;
+    --strawberry: #C99698;
 }
 
 * {
@@ -27,13 +30,15 @@ body {
     overflow-x: hidden;
 }
 
+/* HEADER */
+
 .topbar {
     height: 76px;
     padding: 0 8%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: rgba(255, 255, 255, 0.8);
+    background: rgba(255,255,255,.8);
     border-bottom: 1px solid var(--border);
 }
 
@@ -79,9 +84,11 @@ body {
     margin: auto;
 }
 
+/* HERO */
+
 .hero {
     display: grid;
-    grid-template-columns: 1.3fr 0.7fr;
+    grid-template-columns: 1.3fr .7fr;
     align-items: center;
     gap: 40px;
     padding: 85px 0 70px;
@@ -124,7 +131,7 @@ body {
 }
 
 .hero-tags span {
-    background: #fff;
+    background: white;
     border: 1px solid var(--border);
     border-radius: 30px;
     padding: 9px 13px;
@@ -132,184 +139,296 @@ body {
     font-weight: 700;
 }
 
+/* MASCOT */
+
 .mascot-area {
     display: flex;
     flex-direction: column;
     align-items: center;
     position: relative;
+    padding-bottom: 15px;
 }
 
 .mascot-glow {
     position: absolute;
-    width: 240px;
-    height: 240px;
-    top: 15px;
+    width: 270px;
+    height: 270px;
+    top: 0;
     border-radius: 50%;
-    background: #f4e7c9;
+    background: #F1E6D4;
 }
 
 .mascot {
     position: relative;
-    width: 220px;
-    height: 240px;
+    width: 250px;
+    height: 300px;
+    flex-shrink: 0;
     z-index: 1;
     animation: float 3s ease-in-out infinite;
 }
 
-.mouse-face {
-    position: absolute;
-    z-index: 3;
-    top: 75px;
-    left: 35px;
-    width: 150px;
-    height: 130px;
-    border-radius: 48% 48% 45% 45%;
-    background: #d9b99a;
-    border: 3px solid #b58f70;
-}
+/* EARS */
 
 .mouse-ears {
     position: absolute;
     z-index: 2;
-    top: 65px;
+    top: 66px;
+    left: 0;
     width: 100%;
 }
 
 .ear {
-    width: 70px;
-    height: 70px;
     position: absolute;
-    background: #d9b99a;
-    border: 3px solid #b58f70;
+    width: 91px;
+    height: 96px;
+    background:
+        radial-gradient(ellipse at center, #D4A9A7 0 48%, transparent 51%),
+        var(--mousse);
+    border: 4px solid var(--mousse-dark);
     border-radius: 50%;
+    box-shadow: inset 0 -5px 0 rgba(70,55,45,.08);
 }
 
 .left-ear {
-    left: 23px;
+    left: 13px;
+    transform: rotate(-17deg);
 }
 
 .right-ear {
-    right: 23px;
+    right: 13px;
+    transform: rotate(17deg);
 }
+
+/* FACE AND CREAM MUZZLE */
+
+.mouse-face {
+    position: absolute;
+    z-index: 3;
+    top: 79px;
+    left: 34px;
+    width: 182px;
+    height: 159px;
+
+    border-radius: 48% 48% 46% 46%;
+
+    /* Creamy muzzle behind the nose and mouth */
+    background:
+        radial-gradient(
+            ellipse 38px 31px at 50% 87%,
+            var(--mousse-cream) 97%,
+            transparent 100%
+        ),
+        var(--mousse-light);
+
+    border: 4px solid var(--mousse-dark);
+
+    box-shadow:
+        inset 0 -9px 0 rgba(75,60,50,.06);
+}
+
+/* WHISKERS */
+
+.mouse-face::before,
+.mouse-face::after {
+    content: "";
+    position: absolute;
+    top: 105px;
+    width: 40px;
+    height: 17px;
+    border-top: 2px solid #918178;
+    border-bottom: 2px solid #918178;
+    opacity: .8;
+}
+
+.mouse-face::before {
+    left: -37px;
+    transform: rotate(-12deg);
+}
+
+.mouse-face::after {
+    right: -37px;
+    transform: rotate(12deg);
+}
+
+/* EYES */
 
 .eyes {
     display: flex;
     justify-content: space-between;
-    padding: 43px 37px 0;
+    padding: 49px 44px 0;
 }
 
 .eyes span {
-    height: 9px;
-    width: 9px;
-    background: #42352f;
+    height: 12px;
+    width: 12px;
+    background: #39302C;
     border-radius: 50%;
 }
+
+/* CHEEKS */
 
 .cheeks {
     display: flex;
     justify-content: space-between;
-    padding: 7px 18px;
+    padding: 10px 22px;
 }
 
 .cheeks span {
-    height: 13px;
-    width: 22px;
-    background: #e99b94;
+    height: 19px;
+    width: 29px;
+    background: var(--strawberry);
     border-radius: 50%;
     opacity: .8;
+    filter: blur(.5px);
 }
+
+/* NOSE - ONE POSITION ONLY */
 
 .nose {
     position: absolute;
-    top: 75px;
-    left: 68px;
-    width: 13px;
-    height: 10px;
+    z-index: 4;
+    top: 105px;
+    left: 78px;
+    width: 18px;
+    height: 14px;
     border-radius: 50%;
-    background: #8e5555;
+    background: #89666A;
 }
+
+/* SMILE */
 
 .mouth {
     position: absolute;
-    top: 86px;
-    left: 65px;
-    width: 20px;
-    height: 10px;
-    border-bottom: 2px solid #76504a;
+    z-index: 4;
+    top: 121px;
+    left: 74px;
+    width: 27px;
+    height: 12px;
+    border-bottom: 2px solid #715952;
     border-radius: 50%;
 }
+
+/* SANTA HAT */
 
 .mascot-hat {
     position: absolute;
     z-index: 5;
-    top: 25px;
-    left: 56px;
-    width: 112px;
-    height: 65px;
-    background: var(--red);
-    border-radius: 80% 20% 0 0;
+    top: 23px;
+    left: 65px;
+    width: 125px;
+    height: 77px;
+    background: #B7444B;
+    border-radius: 85% 15% 0 0;
     transform: rotate(-12deg);
-    border-bottom: 12px solid #fffaf0;
+    border-bottom: 12px solid #FFFAF0;
+    box-shadow: 0 3px 5px rgba(80,40,40,.08);
 }
 
 .hat-pom {
     position: absolute;
     right: -12px;
     top: -10px;
-    width: 23px;
-    height: 23px;
-    background: white;
+    width: 27px;
+    height: 27px;
+    background: #FFFAF0;
     border-radius: 50%;
 }
+
+/* SCARF */
 
 .scarf {
     position: absolute;
     z-index: 4;
-    top: 180px;
-    left: 50px;
-    width: 120px;
-    height: 23px;
-    background: var(--red);
-    border-radius: 12px;
+    top: 220px;
+    left: 44px;
+    width: 164px;
+    height: 29px;
+    background: #B7444B;
+    border-radius: 18px;
 }
+
+.scarf::after {
+    content: "";
+    position: absolute;
+    right: 25px;
+    top: 16px;
+    width: 27px;
+    height: 55px;
+    background: #B7444B;
+    border-radius: 5px 5px 13px 13px;
+    transform: rotate(-7deg);
+}
+
+/* BODY */
 
 .mascot-body {
     position: absolute;
-    top: 180px;
-    left: 65px;
-    width: 90px;
-    height: 65px;
-    background: #a9c4a8;
-    border-radius: 50% 50% 35% 35%;
+    top: 230px;
+    left: 73px;
+    width: 105px;
+    height: 67px;
+    background: var(--mousse);
+    border-radius: 45% 45% 38% 38%;
     z-index: 2;
+    overflow: hidden;
+    box-shadow: none;
 }
 
+.mascot-body::before {
+    content: "";
+    position: absolute;
+    top: 17px;
+    left: 21px;
+    width: 63px;
+    height: 45px;
+    background: var(--mousse-cream);
+    border-radius: 50%;
+}
+
+.mascot-body::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 12px;
+    width: 81px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(100,80,70,.12);
+}
+
+/* CAPTION */
+
 .mascot-caption {
-    z-index: 2;
+    position: relative;
+    z-index: 6;
     margin-top: 5px;
     text-align: center;
     display: flex;
     flex-direction: column;
     gap: 5px;
+    background: var(--cream);
+    padding: 5px 12px 0;
 }
 
 .mascot-caption strong {
     font-family: 'Fredoka', sans-serif;
-    font-size: 20px;
+    font-size: 22px;
     color: var(--green);
 }
 
 .mascot-caption span {
-    font-size: 11px;
+    font-size: 12px;
     color: var(--muted);
 }
+
+/* INVESTIGATION CARD */
 
 .investigation-card {
     background: white;
     padding: 35px;
     border-radius: 20px;
     border: 1px solid var(--border);
-    box-shadow: 0 12px 35px rgba(42, 65, 48, .05);
+    box-shadow: 0 12px 35px rgba(42,65,48,.05);
 }
 
 .section-heading {
@@ -326,7 +445,6 @@ body {
     place-items: center;
     background: #f8eee0;
     border-radius: 14px;
-    font-size: 23px;
 }
 
 .section-heading h2,
@@ -438,6 +556,8 @@ form label {
     margin-top: 18px;
     font-size: 12px;
 }
+
+/* RESULTS */
 
 .results {
     margin-top: 55px;
@@ -601,6 +721,8 @@ form label {
     color: var(--muted);
 }
 
+/* HOW IT WORKS */
+
 .how-it-works {
     text-align: center;
     padding: 85px 0;
@@ -612,7 +734,7 @@ form label {
 
 .steps-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3,1fr);
     gap: 17px;
     margin-top: 30px;
 }
@@ -642,6 +764,8 @@ form label {
     line-height: 1.7;
 }
 
+/* FOOTER */
+
 footer {
     background: var(--dark-green);
     color: white;
@@ -658,19 +782,37 @@ footer span {
     color: #c4d4c6;
 }
 
+/* ANIMATIONS */
+
 @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-9px); }
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
 }
 
 @keyframes spin {
-    to { transform: rotate(360deg); }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 @keyframes appear {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
+
+/* RESPONSIVE */
 
 @media (max-width: 750px) {
     .topbar {
@@ -734,7 +876,58 @@ footer span {
 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
     }
+}
+
+/* ICON ALIGNMENT */
+
+.brand-icon,
+.heading-icon,
+.input-icon,
+.step-icon,
+.result-mouse {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.brand-icon svg,
+.heading-icon svg,
+.input-icon svg,
+.input-hint svg,
+.hero-tags svg,
+.detail-card h3 svg,
+.recommendation-card h3 svg,
+.step-icon svg,
+.result-mouse svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.8;
+    flex-shrink: 0;
+}
+
+.step-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.heading-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.hero-tags span,
+.input-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.detail-card h3,
+.recommendation-card h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
 }
