@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santa Mousse | Christmas Cyber Guardian</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="snow snow-one"></div>
+    <div class="snow snow-two"></div>
+    <div class="snow snow-three"></div>
+
+    <header class="topbar">
+        <a href="/" class="brand">
+            <span class="brand-icon">🐭</span>
+            <span>Santa <strong>Mousse</strong></span>
+        </a>
+
+        <div class="season-label">
+            <span class="season-dot"></span>
+            CHRISTMAS CYBER WORKSHOP
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+
+            <div class="hero-text">
+                <div class="eyebrow">✦ A LITTLE MAGIC. A LOT OF SECURITY. ✦</div>
+
+                <h1>
+                    Keep your Christmas
+                    <span>scam-free!</span>
+                </h1>
+
+                <p>
+                    Santa Mousse is on duty! Investigate suspicious Christmas
+                    offers, fake delivery messages and festive phishing links
+                    before they ruin your holiday.
+                </p>
+
+                <div class="hero-tags">
+                    <span>🎁 Gift scams</span>
+                    <span>📦 Fake deliveries</span>
+                    <span>🔐 Phishing links</span>
+                </div>
+            </div>
+
+            <div class="mascot-area">
+                <div class="mascot-glow"></div>
+
+                <div class="mascot">
+                    <div class="mascot-hat">
+                        <div class="hat-pom"></div>
+                    </div>
+
+                    <div class="mouse-ears">
+                        <div class="ear left-ear"></div>
+                        <div class="ear right-ear"></div>
+                    </div>
+
+                    <div class="mouse-face">
+                        <div class="eyes">
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <div class="cheeks">
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <div class="nose"></div>
+                        <div class="mouth"></div>
+                    </div>
+
+                    <div class="scarf"></div>
+                    <div class="mascot-body"></div>
+                </div>
+
+                <div class="mascot-caption">
+                    <strong>Meet Mousse!</strong>
+                    <span>Your tiny security detective 🕵️</span>
+                </div>
+            </div>
+
+        </section>
+
+
+        <section class="investigation-card">
+
+            <div class="section-heading">
+                <div class="heading-icon">🔎</div>
+                <div>
+                    <h2>Let's investigate a link!</h2>
+                    <p>Paste a suspicious URL below and let Mousse inspect it.</p>
+                </div>
+            </div>
+
+            <form id="analysis-form">
+
+                <label for="url-input">WEBSITE URL</label>
+
+                <div class="input-wrapper">
+                    <span class="input-icon">🔗</span>
+
+                    <input
+                        type="text"
+                        id="url-input"
+                        placeholder="https://example.com/christmas-gift"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit" id="analyze-button">
+                        Investigate <span>→</span>
+                    </button>
+                </div>
+
+                <div class="input-hint">
+                    <span>🔒</span>
+                    Your URL is analyzed using local detection rules.
+                </div>
+
+            </form>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Mousse is investigating your link...</p>
+            </div>
+
+            <div id="error-message" class="error-message hidden"></div>
+
+        </section>
+
+
+        <section id="results" class="results hidden">
+
+            <div class="results-header">
+                <div>
+                    <div class="eyebrow">✦ INVESTIGATION COMPLETE ✦</div>
+                    <h2>Here's what Mousse found</h2>
+                </div>
+                <div class="result-mouse">🐭</div>
+            </div>
+
+            <div class="result-grid">
+
+                <div class="risk-card">
+                    <span class="result-label">RISK LEVEL</span>
+                    <div id="risk-level" class="risk-level">LOW</div>
+                    <div class="score-line">
+                        Risk score: <strong id="risk-score">0</strong>
+                    </div>
+                    <div class="risk-meter">
+                        <div id="risk-meter-fill"></div>
+                    </div>
+                </div>
+
+                <div class="target-card">
+                    <span class="result-label">INVESTIGATED TARGET</span>
+                    <p id="target-url"></p>
+                    <span class="target-note">URL inspection completed</span>
+                </div>
+
+            </div>
+
+            <div class="details-grid">
+
+                <div class="detail-card">
+                    <h3>🎄 Threat intelligence</h3>
+                    <div id="categories-list"></div>
+                </div>
+
+                <div class="detail-card">
+                    <h3>🕵️ Investigation findings</h3>
+                    <div id="findings-list"></div>
+                </div>
+
+            </div>
+
+            <div class="recommendation-card">
+                <h3>🛡️ Mousse's security advice</h3>
+                <ul id="recommendations-list"></ul>
+            </div>
+
+            <p class="disclaimer">
+                Santa Mousse uses heuristic URL checks. A low risk score
+                does not guarantee that a website is safe.
+            </p>
+
+        </section>
+
+
+        <section class="how-it-works">
+            <div class="eyebrow">✦ BEHIND THE MAGIC ✦</div>
+            <h2>How does Mousse work?</h2>
+
+            <div class="steps-grid">
+
+                <div class="step-card">
+                    <div class="step-icon">🔗</div>
+                    <h3>01. Submit</h3>
+                    <p>Enter the URL you want to investigate.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-icon">🔍</div>
+                    <h3>02. Inspect</h3>
+                    <p>Our detection engine checks suspicious URL patterns.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-icon">🛡️</div>
+                    <h3>03. Protect</h3>
+                    <p>Review the risk assessment and security advice.</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div>🐭 Made with care by Santa Mousse</div>
+        <span>Stay alert. Stay merry. Stay cyber safe. 🎄</span>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
